@@ -21,6 +21,15 @@ It keeps req's power and escape hatches, while making the 90% use case feel effo
 <!-- goforj:release-badges:end -->
 </p>
 
+<!-- goforj:navigation:start -->
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#debugging-and-tracing">Debugging</a> ·
+  <a href="#api-index">API</a>
+</p>
+<!-- goforj:navigation:end -->
+
 ## What is httpx?
 
 **httpx** is a modern, ergonomic HTTP client for Go.
