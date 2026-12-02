@@ -40,19 +40,33 @@ Think of it as *the 90% solution* - powerful enough for real-world systems, with
 
 ## Quick Start
 
+Fetch repository metadata from GitHub and decode the response into a Go struct.
+
 ```go
-type Request struct {
-    Uuid string `json:"uuid"`
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/goforj/httpx/v2"
+)
+
+// Repository holds the field the example reads from GitHub.
+type Repository struct {
+	Name string `json:"name"`
 }
 
-// request, binds result to Request
-c := httpx.New()
-res, _ := c.Get[Request]("https://httpbin.org/uuid")
-
-httpx.Dump(res)
-// #main.Request {
-//   +Uuid => "6101eccc-8f59-444f-9ccc-9c39a85d5da5" #string
-// }
+// main fetches the name of the HTTPX repository.
+func main() {
+	client := httpx.New()
+	repo, err := client.Get[Repository]("https://api.github.com/repos/goforj/httpx")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(repo.Name)
+	// Output: httpx
+}
 ```
 
 ## Installation
