@@ -13,7 +13,7 @@ It keeps req's power and escape hatches, while making the 90% use case feel effo
     <img src="https://img.shields.io/github/v/tag/goforj/httpx?label=version&sort=semver" alt="Latest tag">
     <a href="https://codecov.io/gh/goforj/httpx" ><img src="https://codecov.io/gh/goforj/httpx/graph/badge.svg?token=R5O7LYAD4B"/></a>
 <!-- test-count:embed:start -->
-    <img src="https://img.shields.io/badge/tests-269-brightgreen" alt="Tests">
+    <img src="https://img.shields.io/badge/tests-268-brightgreen" alt="Tests">
 <!-- test-count:embed:end -->
 <!-- goforj:release-badges:start -->
   <a href="https://github.com/goforj/httpx/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Fhttpx%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
@@ -40,42 +40,32 @@ Think of it as *the 90% solution* - powerful enough for real-world systems, with
 
 ## Quick Start
 
+Fetch repository metadata from GitHub and decode the response into a Go struct.
+
 ```go
 package main
 
 import (
 	"fmt"
-	"io"
 	"log"
-	"net/http"
-	"net/http/httptest"
 
 	"github.com/goforj/httpx/v2"
 )
 
-// Product holds the fields this client reads from the response.
-type Product struct {
+// Repository holds the field the example reads from GitHub.
+type Repository struct {
 	Name string `json:"name"`
 }
 
-// main decodes a JSON response into a Go type.
+// main fetches the name of the HTTPX repository.
 func main() {
-	// Serve a fixed JSON response locally so the example can run offline.
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		if _, err := io.WriteString(w, `{"name":"Desk lamp"}`); err != nil {
-			log.Print(err)
-		}
-	}))
-	defer server.Close()
-
 	client := httpx.New()
-	product, err := client.Get[Product](server.URL)
+	repo, err := client.Get[Repository]("https://api.github.com/repos/goforj/httpx")
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(product.Name)
-	// Output: Desk lamp
+	fmt.Println(repo.Name)
+	// Output: httpx
 }
 ```
 
