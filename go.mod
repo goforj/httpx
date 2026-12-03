@@ -1,3 +1,4 @@
+// Deprecated: Use github.com/goforj/httpclient for new development.
 module github.com/goforj/httpx/v2
 
 go 1.27.0

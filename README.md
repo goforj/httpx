@@ -1,3 +1,7 @@
+# Httpx has moved
+
+[HTTPClient](https://github.com/goforj/httpclient) is the active GoForj HTTP client. This repository keeps the published `github.com/goforj/httpx` and `github.com/goforj/httpx/v2` modules available for existing projects. View the [published releases](https://github.com/goforj/httpx/releases) or read the [migration guide](https://github.com/goforj/httpclient/blob/main/docs/migration/from-httpx.md) when you are ready to update your imports.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/goforj/httpx/main/docs/images/logo-client.png" width="250" alt="httpx Logo">
 </p>
@@ -8,13 +12,6 @@ It keeps req's power and escape hatches, while making the 90% use case feel effo
 <p align="center">
     <a href="https://pkg.go.dev/github.com/goforj/httpx/v2"><img src="https://pkg.go.dev/badge/github.com/goforj/httpx/v2.svg" alt="Go Reference"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-    <a href="https://github.com/goforj/httpx/actions"><img src="https://github.com/goforj/httpx/actions/workflows/test.yml/badge.svg" alt="Go Test"></a>
-    <a href="https://golang.org"><img src="https://img.shields.io/badge/go-1.27+-blue?logo=go" alt="Go version"></a>
-    <!-- goforj:release-badges:start -->
-<img src="https://img.shields.io/github/v/tag/goforj/httpx?label=version&sort=semver" alt="Latest tag">
-  <a href="https://github.com/goforj/httpx/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Fhttpx%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
-<!-- goforj:release-badges:end -->
-    <a href="https://codecov.io/gh/goforj/httpx" ><img src="https://codecov.io/gh/goforj/httpx/graph/badge.svg?token=R5O7LYAD4B"/></a>
 <!-- test-count:embed:start -->
     <img src="https://img.shields.io/badge/tests-268-brightgreen" alt="Tests">
 <!-- test-count:embed:end -->
